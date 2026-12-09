@@ -1,0 +1,6 @@
+---
+import ListPage from '../components/ListPage.astro';
+import { getPosts } from '../lib/site';
+const posts = (await getPosts()).filter((p) => p.data.type === 'essay');
+---
+<ListPage title="Essays" kicker="บทความ" lead="Longer pieces on strategy, marketing and execution — from 2014 to today." color="var(--yellow)" posts={posts} />

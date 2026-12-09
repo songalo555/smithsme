@@ -1,0 +1,19 @@
+---
+// Netlify Forms collects the emails (Site → Forms in the Netlify dashboard). No other service needed.
+---
+<section class="newsletter" id="subscribe" aria-labelledby="nl-title">
+  <div class="wrap">
+    <div style="flex: 1 1 420px; min-width: 0">
+      <h2 id="nl-title">จดหมายรายสัปดาห์</h2>
+      <p style="margin: 6px 0 0; font-size: 18px">One email a week: the best notes and one book worth reading.</p>
+    </div>
+    <form name="newsletter" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company">
+      <input type="hidden" name="form-name" value="newsletter" />
+      <p class="hidden"><label>Leave this empty <input name="company" /></label></p>
+      <label>Email
+        <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" />
+      </label>
+      <button type="submit" class="lift">Subscribe</button>
+    </form>
+  </div>
+</section>

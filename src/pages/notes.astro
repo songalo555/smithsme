@@ -1,0 +1,7 @@
+---
+import ListPage from '../components/ListPage.astro';
+import { getPosts } from '../lib/site';
+const posts = (await getPosts()).filter((p) => p.data.type === 'note');
+---
+<ListPage title="Notes" kicker="โน้ตสั้น" lead="Short thoughts, the kind I used to post on Facebook. Quick to write, quick to read." color="var(--green)" posts={posts}
+  empty="Notes from Facebook are coming soon." />

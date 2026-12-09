@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import LangFilter from '../components/LangFilter.astro';
+import { getPosts, SECTIONS, TYPES, LANG_LABEL, postUrl, displayTitle } from '../lib/site';
+const posts = await getPosts();
+const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
+---
+<Base title="Archive" description="Every post on Smith's SME, from 2014 to today.">
+  <header class="band" style="background: var(--cream)"><div class="wrap"><h1>Archive</h1><p class="lead">Every post, from 2014 to today. ทุกบทความตั้งแต่ปี 2014</p></div></header>
+  <section class="wrap" style="padding-top: 36px; padding-bottom: 64px; max-width: 900px">
+    <div class="row-head"><h2>{posts.length} posts</h2><LangFilter /></div>
+    {years.map((y) => (
+      <div style="margin-bottom: 36px">
+        <h3 style="font-size: 28px; font-weight: 800; border-bottom: 3px solid var(--ink); padding-bottom: 4px; margin-bottom: 8px">{y}</h3>
+        <ul style="list-style: none; margin: 0; padding: 0">
+          {posts.filter((p) => p.data.date.getFullYear() === y).map((p) => (
+            <li data-lang={p.data.lang} style="display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #ddd">
+              <time style="width: 54px; color: #555; font-size: 15px" datetime={p.data.date.toISOString()}>{p.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</time>
+              <a href={postUrl(p)} style="flex: 1 1 320px; font-family: var(--head); font-weight: 600; font-size: 19px; line-height: 1.45">{displayTitle(p)}</a>
+              <span class="chips">
+                {p.data.section && <span class="chip" style={`background:${SECTIONS[p.data.section].color}`}>{SECTIONS[p.data.section].name}</span>}
+                {p.data.type !== 'essay' && <span class="chip chip-dark">{TYPES[p.data.type].name}</span>}
+                <span class="chip">{LANG_LABEL[p.data.lang]}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+</Base>

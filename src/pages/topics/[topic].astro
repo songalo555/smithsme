@@ -1,0 +1,10 @@
+---
+import ListPage from '../../components/ListPage.astro';
+import { getPosts, TOPICS, slugify } from '../../lib/site';
+export function getStaticPaths() {
+  return TOPICS.map((t) => ({ params: { topic: slugify(t) }, props: { name: t } }));
+}
+const { name } = Astro.props;
+const posts = (await getPosts()).filter((p) => p.data.topics.includes(name));
+---
+<ListPage title={`#${name}`} kicker="TOPIC" color="var(--lilac)" posts={posts} />

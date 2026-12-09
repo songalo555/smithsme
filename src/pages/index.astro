@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import LangFilter from '../components/LangFilter.astro';
+import { getPosts, SECTIONS, SITE, TOPICS, slugify } from '../lib/site';
+
+const posts = await getPosts();
+const featured = posts.find((p) => p.data.type === 'essay' && p.data.cover);
+const latest = posts.filter((p) => p !== featured).slice(0, 8);
+---
+<Base>
+  <section class="wrap" style="padding-top: 60px; padding-bottom: 44px; display: flex; flex-wrap: wrap; gap: 44px; align-items: center">
+    <div style="flex: 999 1 540px; min-width: 0">
+      <p class="chips" style="margin: 0 0 14px"><span class="chip" style="background: var(--green); font-size: 14px; padding: 2px 14px">สวัสดีครับ ผมสมิต</span></p>
+      <h1 style="font-size: clamp(38px, 6vw, 60px); font-weight: 800; line-height: 1.15; letter-spacing: -1.5px; margin-bottom: 18px">
+        I write about running a <span style="background: var(--yellow); padding: 0 10px; border-radius: 10px; -webkit-box-decoration-break: clone; box-decoration-break: clone">real SME</span> — in Thai &amp; English.
+      </h1>
+      <p style="margin: 0; max-width: 660px; font-size: 19px; color: #333">{SITE.description}</p>
+    </div>
+    <div style="flex: 1 1 240px; display: flex; justify-content: center">
+      <div style="position: relative; width: min(280px, 70vw); aspect-ratio: 1">
+        <img src={SITE.photo} alt="Smith Taweelerdniti" width="280" height="280"
+          style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: var(--blue); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink)" />
+        <span style="position: absolute; right: -10px; bottom: 16px; transform: rotate(-8deg); background: var(--pink); border: 2px solid var(--ink); border-radius: 10px; padding: 4px 14px; font-family: var(--head); font-weight: 700; font-size: 15px">TH / EN</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom: 56px" aria-label="Sections">
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))">
+      {Object.entries(SECTIONS).map(([key, s]) => (
+        <a href={`/${key}/`} class="card lift" style={`background:${s.color}`}>
+          <span style="font-family: var(--head); font-weight: 800; font-size: 34px; line-height: 1.1">{s.name}</span>
+          <span style="font-family: var(--head); font-weight: 600; font-size: 18px">{s.th}</span>
+          <span style="font-size: 15px">{s.blurb} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom: 40px">
+    <div class="row-head">
+      <h2>Latest</h2>
+      <LangFilter />
+    </div>
+    <div class="grid">
+      {featured && <PostCard post={featured} featured />}
+      {latest.map((p) => <PostCard post={p} />)}
+      <aside class="card" style="background: var(--cream)">
+        <span style="font-family: var(--head); font-weight: 800; font-size: 14px; letter-spacing: 1px">TOPICS</span>
+        <div class="chips" style="font-size: 14px">
+          {TOPICS.map((t) => <a class="chip" href={`/topics/${slugify(t)}/`}>#{t}</a>)}
+        </div>
+        <a href="/now/" style="margin-top: auto; font-family: var(--head); font-weight: 600">What I'm doing now →</a>
+      </aside>
+    </div>
+    <p style="text-align: center; margin: 48px 0 24px">
+      <a href="/archive/" class="btn btn-shadow lift" style="min-height: 52px; padding: 0 28px; font-size: 17px">See all {posts.length} posts →</a>
+    </p>
+  </section>
+</Base>

@@ -1,0 +1,74 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts, SECTIONS, TYPES, LANG_LABEL, postUrl, formatDate, readingMinutes, displayTitle, slugify, SITE } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+}
+const { post, posts } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+const sec = d.section ? SECTIONS[d.section] : undefined;
+const band = d.type === 'note' ? 'var(--green)' : d.type === 'book' ? 'var(--pink)' : sec?.color ?? 'var(--yellow)';
+const title = displayTitle(post);
+const translation = d.translationKey ? posts.find((p) => p !== post && p.data.translationKey === d.translationKey) : undefined;
+const related = posts
+  .filter((p) => p !== post && p !== translation && (p.data.section === d.section || p.data.topics.some((t) => d.topics.includes(t))))
+  .slice(0, 2);
+---
+<Base title={title} description={d.description} image={d.cover} lang={d.lang} type="article">
+  <article>
+    <header class="band" style={`background:${band}`}>
+      <div class="wrap" style="max-width: 920px">
+        <div class="chips" style="font-size: 14px">
+          <a href={TYPES[d.type].path} class="chip chip-dark">{TYPES[d.type].name.toUpperCase()}</a>
+          {sec && <a href={`/${d.section}/`} class="chip">{sec.name}</a>}
+          <span class="chip">{LANG_LABEL[d.lang]}</span>
+          <span class="chip-plain"><time datetime={d.date.toISOString()}>{formatDate(d.date)}</time> · {readingMinutes(post.body)} min read</span>
+        </div>
+        {d.type !== 'note' || d.title ? <h1>{title}</h1> : <h1 class="hidden">{title}</h1>}
+        {d.book && <p class="lead" style="font-weight: 600">{d.book}{d.bookAuthor && ` — ${d.bookAuthor}`}</p>}
+        {translation && (
+          <p style="margin: 22px 0 0">
+            <a href={postUrl(translation)} class="btn btn-shadow lift" lang={translation.data.lang === 'en' ? 'en' : 'th'}>
+              {translation.data.lang === 'en' ? 'Read in English →' : 'อ่านภาษาไทย →'}
+            </a>
+          </p>
+        )}
+      </div>
+    </header>
+
+    <div class="prose">
+      <Content />
+
+      {(d.topics.length > 0 || d.tags.length > 0) && (
+        <div class="chips" style="font-size: 14px; margin-top: 40px">
+          {d.topics.map((t) => <a class="chip" style="background: var(--lilac)" href={`/topics/${slugify(t)}/`}>#{t}</a>)}
+          {d.tags.map((t) => <a class="chip" href={`/tags/${slugify(t)}/`}>{t}</a>)}
+        </div>
+      )}
+
+      <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center; border: 3px solid var(--ink); border-radius: 18px; padding: 20px 22px; margin-top: 36px">
+        <img src={SITE.photo} alt="" width="72" height="72" style="width: 72px; height: 72px; margin: 0; border-radius: 50%; object-fit: cover; border: 2px solid var(--ink); background: var(--blue)" />
+        <div style="flex: 1 1 260px; min-width: 0; line-height: 1.6">
+          <p style="margin: 0; font-family: var(--head); font-weight: 700; font-size: 18px">{SITE.author}</p>
+          <p style="margin: 0; font-size: 15px">Writing about strategy, marketing and execution for SME owners — in Thai and English. <a href="/about/">About me</a></p>
+        </div>
+      </div>
+      {d.legacyUrl && <p style="margin-top: 18px; font-size: 13px; color: #555">First published on the original Smith's SME blog, {formatDate(d.date)}.</p>}
+    </div>
+  </article>
+
+  {(translation || related.length > 0) && (
+    <section class="wrap" style="padding-top: 24px; padding-bottom: 64px">
+      <div class="row-head"><h2>Read next</h2></div>
+      <div class="grid">
+        {translation && <PostCard post={translation} />}
+        {related.map((p) => <PostCard post={p} />)}
+      </div>
+    </section>
+  )}
+</Base>

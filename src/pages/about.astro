@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+---
+<Base title="About" description="About Smith Taweelerdniti and Smith's SME.">
+  <header class="band" style="background: var(--blue)"><div class="wrap"><h1>About · เกี่ยวกับผม</h1></div></header>
+  <div class="prose">
+    <img src={SITE.photo} alt="Smith Taweelerdniti" width="200" height="200" style="width: 200px; height: 200px; object-fit: cover; border-radius: 50%; margin: 0 0 24px; box-shadow: var(--shadow)" />
+    <p><strong>สวัสดีครับ ผมสมิต</strong> — Smith Taweelerdniti.</p>
+    <p>Smith's SME stands for <strong>Strategy · Marketing · Execution</strong>. บล็อกนี้บอกเล่าประสบการณ์การบริหาร SME จากนิธิฟู้ดส์ สำหรับผู้ประกอบการและผู้ที่สนใจ</p>
+    <p>[Write a few lines about yourself here: your work, Nithi Foods, Flavor Research Institute, your role at FTI, and why you write.]</p>
+    <p>I write in Thai and English about business, books, the economy, FTI and AI. Short notes most weeks, longer essays when there's more to say.</p>
+    <p><a href="#subscribe">Subscribe to the weekly letter</a> · <a href={SITE.facebook}>Facebook</a></p>
+  </div>
+</Base>

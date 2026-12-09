@@ -1,0 +1,13 @@
+---
+import ListPage from '../../components/ListPage.astro';
+import { getPosts, slugify } from '../../lib/site';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const names = new Map<string, string>();
+  posts.forEach((p) => p.data.tags.forEach((t) => names.set(slugify(t), t)));
+  return [...names].map(([tag, name]) => ({ params: { tag }, props: { name } }));
+}
+const { name } = Astro.props;
+const posts = (await getPosts()).filter((p) => p.data.tags.some((t) => t === name));
+---
+<ListPage title={name} kicker="TAG" color="var(--cream)" posts={posts} />

@@ -1,0 +1,57 @@
+---
+import { SECTIONS, LANG_LABEL, postUrl, formatDate, displayTitle, type Post } from '../lib/site';
+interface Props { post: Post; featured?: boolean }
+const { post, featured = false } = Astro.props;
+const d = post.data;
+const sec = d.section ? SECTIONS[d.section] : undefined;
+const url = postUrl(post);
+const title = displayTitle(post);
+const excerpt = d.description && d.description.length > 150 ? d.description.slice(0, 150).trimEnd() + '…' : d.description;
+const noteText = d.type === 'note' ? (post.body || '').trim() : '';
+---
+{featured ? (
+  <article class="card featured lift" data-lang={d.lang}>
+    <div class="cover" style={d.cover ? `background-image: url('${d.cover}')` : undefined} aria-hidden="true"></div>
+    <div class="body">
+      <div class="chips">
+        {sec && <a href={`/${d.section}/`} class="chip" style={`background:${sec.color}`}>{sec.name}</a>}
+        <span class="chip">{LANG_LABEL[d.lang]}</span>
+        <time class="chip-plain" datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+      </div>
+      <h3><a href={url} class="stretch">{title}</a></h3>
+      {excerpt && <p>{excerpt}</p>}
+    </div>
+  </article>
+) : d.type === 'note' ? (
+  <article class="card card-note lift" data-lang={d.lang}>
+    <div class="chips">
+      <span class="chip chip-dark">NOTE</span>
+      <span class="chip">{LANG_LABEL[d.lang]}</span>
+      <time class="chip-plain" datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+    </div>
+    {d.title && <h3>{d.title}</h3>}
+    <p>{noteText.length > 420 ? noteText.slice(0, 420) + '…' : noteText}</p>
+    <a href={url} class="stretch" aria-label={`Open note: ${title}`}></a>
+  </article>
+) : d.type === 'book' ? (
+  <article class="card card-book lift" data-lang={d.lang}>
+    <div class="chips">
+      <span class="chip chip-dark">BOOK NOTE</span>
+      <span class="chip">{LANG_LABEL[d.lang]}</span>
+      <time class="chip-plain" datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+    </div>
+    <h3><a href={url} class="stretch">{title}</a></h3>
+    {d.book && <p style="font-weight: 600; font-size: 15px">{d.book}{d.bookAuthor && ` — ${d.bookAuthor}`}</p>}
+    {excerpt && <p>{excerpt}</p>}
+  </article>
+) : (
+  <article class="card lift" data-lang={d.lang}>
+    <div class="chips">
+      {sec && <a href={`/${d.section}/`} class="chip" style={`background:${sec.color}`}>{sec.name}</a>}
+      <span class="chip">{LANG_LABEL[d.lang]}</span>
+      <time class="chip-plain" datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+    </div>
+    <h3><a href={url} class="stretch">{title}</a></h3>
+    {excerpt && <p>{excerpt}</p>}
+  </article>
+)}

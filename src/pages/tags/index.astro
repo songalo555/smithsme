@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, TOPICS, slugify } from '../../lib/site';
+const posts = await getPosts();
+const counts = new Map<string, number>();
+posts.forEach((p) => p.data.tags.forEach((t) => counts.set(t, (counts.get(t) ?? 0) + 1)));
+const tags = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+---
+<Base title="Tags">
+  <header class="band" style="background: var(--lilac)"><div class="wrap"><h1>Topics &amp; tags</h1></div></header>
+  <section class="wrap" style="padding-top: 40px; padding-bottom: 64px">
+    <h2 style="font-size: 26px; margin-bottom: 14px">Topics</h2>
+    <div class="chips" style="font-size: 16px; margin-bottom: 40px">
+      {TOPICS.map((t) => <a class="chip" style="background: var(--lilac); padding: 4px 16px" href={`/topics/${slugify(t)}/`}>#{t}</a>)}
+    </div>
+    <h2 style="font-size: 26px; margin-bottom: 14px">Tags</h2>
+    <div class="chips" style="font-size: 15px">
+      {tags.map(([t, n]) => <a class="chip" style="padding: 2px 14px" href={`/tags/${slugify(t)}/`}>{t} <span style="opacity: .6">{n}</span></a>)}
+    </div>
+  </section>
+</Base>

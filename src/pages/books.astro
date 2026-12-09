@@ -1,0 +1,6 @@
+---
+import ListPage from '../components/ListPage.astro';
+import { getPosts } from '../lib/site';
+const posts = (await getPosts()).filter((p) => p.data.type === 'book');
+---
+<ListPage title="Book Notes" kicker="หนังสือ" lead="What I learned from the books I read — and how I used it at work." color="var(--pink)" posts={posts} />

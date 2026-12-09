@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+const updated = '2026-12-09'; // change this date whenever you edit the page
+---
+<Base title="Now" description="What Smith is working on, reading and thinking about right now.">
+  <header class="band" style="background: var(--cream)">
+    <div class="wrap"><h1>Now · ตอนนี้</h1><p class="lead">What I'm focused on at the moment. Updated {updated}.</p></div>
+  </header>
+  <div class="prose">
+    <h2>Working on</h2>
+    <p>[What you're building or leading this month.]</p>
+    <h2>Reading</h2>
+    <p>[The book on your desk right now.]</p>
+    <h2>Thinking about</h2>
+    <p>[A question on your mind — AI, the economy, SMEs, FTI…]</p>
+  </div>
+</Base>

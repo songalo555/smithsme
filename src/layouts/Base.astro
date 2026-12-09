@@ -1,0 +1,88 @@
+---
+import '../styles/global.css';
+import { SITE } from '../lib/site';
+import Newsletter from '../components/Newsletter.astro';
+
+interface Props { title?: string; description?: string; image?: string; lang?: string; newsletter?: boolean; type?: 'website' | 'article' }
+const { title, description = SITE.description, image, lang = 'th', newsletter = true, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.title}` : `${SITE.title} — ${SITE.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = image ? new URL(image, Astro.site).href : undefined;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/essays/', label: 'Essays' },
+  { href: '/notes/', label: 'Notes' },
+  { href: '/books/', label: 'Book Notes' },
+  { href: '/now/', label: 'Now' },
+  { href: '/about/', label: 'About' },
+];
+---
+<!doctype html>
+<html lang={lang === 'en' ? 'en' : 'th'}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content={type} />
+  <meta property="og:title" content={title ?? SITE.title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  {ogImage && <meta property="og:image" content={ogImage} />}
+  <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700;800&family=Sarabun:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script is:inline>
+    // Remember the reader's language choice (All / Thai / English)
+    try { const s = localStorage.getItem('show'); if (s) document.documentElement.dataset.show = s; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a href="/" class="logo" aria-label="Smith's SME — home">
+        <span class="logo-word">Smith's</span>
+        <span class="logo-boxes" aria-hidden="true">
+          <span style="background: var(--yellow)">S</span><span style="background: var(--coral)">M</span><span style="background: var(--blue)">E</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        <a href="#subscribe" class="btn btn-dark lift" style="box-shadow: 4px 4px 0 var(--yellow)">Subscribe</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <slot />
+  </main>
+  {newsletter && <Newsletter />}
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© {new Date().getFullYear()} {SITE.title} · smithsme.com</span>
+      <nav aria-label="Footer">
+        <a href="/rss.xml">RSS</a>
+        <a href="/archive/">Archive 2014–now</a>
+        <a href="/tags/">Tags</a>
+        <a href={SITE.facebook} rel="me">Facebook</a>
+      </nav>
+    </div>
+  </footer>
+  <script is:inline>
+    document.querySelectorAll('[data-filter]').forEach((b) => {
+      const cur = document.documentElement.dataset.show || 'all';
+      b.setAttribute('aria-pressed', String(b.dataset.filter === cur));
+      b.addEventListener('click', () => {
+        const v = b.dataset.filter;
+        if (v === 'all') delete document.documentElement.dataset.show; else document.documentElement.dataset.show = v;
+        try { localStorage.setItem('show', v === 'all' ? '' : v); } catch (e) {}
+        document.querySelectorAll('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.filter === v)));
+      });
+    });
+  </script>
+</body>
+</html>
