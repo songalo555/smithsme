@@ -1,0 +1,11 @@
+---
+import ListPage from '../components/ListPage.astro';
+import { getPosts, SECTIONS } from '../lib/site';
+export function getStaticPaths() {
+  return Object.keys(SECTIONS).map((section) => ({ params: { section } }));
+}
+const key = Astro.params.section as keyof typeof SECTIONS;
+const s = SECTIONS[key];
+const posts = (await getPosts()).filter((p) => p.data.section === key);
+---
+<ListPage title={`${s.name} · ${s.th}`} kicker="SECTION" lead={s.blurb} color={s.color} text={s.text} posts={posts} />

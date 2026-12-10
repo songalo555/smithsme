@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from './PostCard.astro';
+import LangFilter from './LangFilter.astro';
+import type { Post } from '../lib/site';
+interface Props { title: string; kicker?: string; lead?: string; color?: string; text?: string; posts: Post[]; empty?: string }
+const { title, kicker, lead, color = 'var(--yellow)', text = '#111111', posts, empty } = Astro.props;
+---
+<Base title={title} description={lead}>
+  <header class="band" style={`background:${color};color:${text}`}>
+    <div class="wrap">
+      {kicker && <p class="chips" style="margin: 0"><span class="chip chip-dark" style="font-size: 14px">{kicker}</span></p>}
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+    </div>
+  </header>
+  <section class="wrap" style="padding-top: 40px; padding-bottom: 64px">
+    {posts.length > 0 ? (
+      <>
+        <div class="row-head"><h2>{posts.length} {posts.length === 1 ? 'post' : 'posts'}</h2><LangFilter /></div>
+        <div class="grid">{posts.map((p) => <PostCard post={p} />)}</div>
+      </>
+    ) : (
+      <p style="font-size: 20px">{empty ?? 'Nothing here yet.'}</p>
+    )}
+    <slot />
+  </section>
+</Base>
