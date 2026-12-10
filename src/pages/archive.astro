@@ -18,7 +18,7 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
               <time style="width: 54px; color: #555; font-size: 15px" datetime={p.data.date.toISOString()}>{p.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</time>
               <a href={postUrl(p)} style="flex: 1 1 320px; font-family: var(--head); font-weight: 600; font-size: 19px; line-height: 1.45">{displayTitle(p)}</a>
               <span class="chips">
-                {p.data.section && <span class="chip" style={`background:${SECTIONS[p.data.section].color}`}>{SECTIONS[p.data.section].name}</span>}
+                {p.data.section && <span class="chip" style={`background:${SECTIONS[p.data.section].color};color:${SECTIONS[p.data.section].text}`}>{SECTIONS[p.data.section].name}</span>}
                 {p.data.type !== 'essay' && <span class="chip chip-dark">{TYPES[p.data.type].name}</span>}
                 <span class="chip">{LANG_LABEL[p.data.lang]}</span>
               </span>

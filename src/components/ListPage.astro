@@ -3,11 +3,11 @@ import Base from '../layouts/Base.astro';
 import PostCard from './PostCard.astro';
 import LangFilter from './LangFilter.astro';
 import type { Post } from '../lib/site';
-interface Props { title: string; kicker?: string; lead?: string; color?: string; posts: Post[]; empty?: string }
-const { title, kicker, lead, color = 'var(--yellow)', posts, empty } = Astro.props;
+interface Props { title: string; kicker?: string; lead?: string; color?: string; text?: string; posts: Post[]; empty?: string }
+const { title, kicker, lead, color = 'var(--yellow)', text = '#111111', posts, empty } = Astro.props;
 ---
 <Base title={title} description={lead}>
-  <header class="band" style={`background:${color}`}>
+  <header class="band" style={`background:${color};color:${text}`}>
     <div class="wrap">
       {kicker && <p class="chips" style="margin: 0"><span class="chip chip-dark" style="font-size: 14px">{kicker}</span></p>}
       <h1>{title}</h1>

@@ -14,7 +14,7 @@ const noteText = d.type === 'note' ? (post.body || '').trim() : '';
     <div class="cover" style={d.cover ? `background-image: url('${d.cover}')` : undefined} aria-hidden="true"></div>
     <div class="body">
       <div class="chips">
-        {sec && <a href={`/${d.section}/`} class="chip" style={`background:${sec.color}`}>{sec.name}</a>}
+        {sec && <a href={`/${d.section}/`} class="chip" style={`background:${sec.color};color:${sec.text}`}>{sec.name}</a>}
         <span class="chip">{LANG_LABEL[d.lang]}</span>
         <time class="chip-plain" datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
       </div>
@@ -47,7 +47,7 @@ const noteText = d.type === 'note' ? (post.body || '').trim() : '';
 ) : (
   <article class="card lift" data-lang={d.lang}>
     <div class="chips">
-      {sec && <a href={`/${d.section}/`} class="chip" style={`background:${sec.color}`}>{sec.name}</a>}
+      {sec && <a href={`/${d.section}/`} class="chip" style={`background:${sec.color};color:${sec.text}`}>{sec.name}</a>}
       <span class="chip">{LANG_LABEL[d.lang]}</span>
       <time class="chip-plain" datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
     </div>

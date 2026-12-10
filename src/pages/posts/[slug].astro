@@ -12,7 +12,8 @@ const { post, posts } = Astro.props;
 const d = post.data;
 const { Content } = await render(post);
 const sec = d.section ? SECTIONS[d.section] : undefined;
-const band = d.type === 'note' ? 'var(--green)' : d.type === 'book' ? 'var(--pink)' : sec?.color ?? 'var(--yellow)';
+const band = d.type === 'note' ? 'var(--grey)' : d.type === 'book' ? 'var(--sky)' : sec?.color ?? 'var(--yellow)';
+const bandText = d.type === 'essay' && sec ? sec.text : '#111111';
 const title = displayTitle(post);
 const translation = d.translationKey ? posts.find((p) => p !== post && p.data.translationKey === d.translationKey) : undefined;
 const related = posts
@@ -21,7 +22,7 @@ const related = posts
 ---
 <Base title={title} description={d.description} image={d.cover} lang={d.lang} type="article">
   <article>
-    <header class="band" style={`background:${band}`}>
+    <header class="band" style={`background:${band};color:${bandText}`}>
       <div class="wrap" style="max-width: 920px">
         <div class="chips" style="font-size: 14px">
           <a href={TYPES[d.type].path} class="chip chip-dark">{TYPES[d.type].name.toUpperCase()}</a>

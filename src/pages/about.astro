@@ -3,17 +3,17 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../lib/site';
 
 const timeline = [
-  { th: 'สาธิตจุฬาฯ', en: 'Chulalongkorn University Demonstration School', note: 'ประถม – มัธยม · Primary & secondary school', color: 'var(--cream)' },
-  { th: 'วิศวกรรมอุตสาหการ, SIIT ธรรมศาสตร์', en: 'B.Eng. Industrial Engineering, SIIT, Thammasat University', note: 'Engineering', color: 'var(--yellow)' },
-  { th: 'ที่ปรึกษาด้าน IT, Accenture', en: 'IT Consultant, Accenture', note: 'Consulting', color: 'var(--lilac)' },
-  { th: 'MBA, UNC Chapel Hill', en: 'MBA, University of North Carolina at Chapel Hill', note: 'USA', color: 'var(--pink)' },
-  { th: 'ฝ่ายการเงิน, Dell สำนักงานใหญ่', en: 'Finance, Dell headquarters, Round Rock (near Austin), Texas', note: 'USA', color: 'var(--coral)' },
-  { th: '2552 – กรรมการผู้จัดการ บริษัท นิธิฟู้ดส์ จำกัด', en: '2009 – Managing Director, Nithi Foods Co., Ltd. — our family business in Chiang Mai', note: 'Chiang Mai', color: 'var(--green)' },
-  { th: '2569 – ประธานสภาอุตสาหกรรมจังหวัดเชียงใหม่ (วาระ 2569–2571)', en: '2026 – Chairman, Federation of Thai Industries, Chiang Mai Chapter (term 2026–2028)', note: 'FTI', color: 'var(--blue)' },
+  { th: 'สาธิตจุฬาฯ', en: 'Chulalongkorn University Demonstration School', note: 'ประถม – มัธยม · Primary & secondary school', color: 'var(--grey)', text: '#111' },
+  { th: 'วิศวกรรมอุตสาหการ, SIIT ธรรมศาสตร์', en: 'B.Eng. Industrial Engineering, SIIT, Thammasat University', note: 'Engineering', color: 'var(--yellow)', text: '#111' },
+  { th: 'ที่ปรึกษาด้าน IT, Accenture', en: 'IT Consultant, Accenture', note: 'Consulting', color: 'var(--sky)', text: '#111' },
+  { th: 'MBA, UNC Chapel Hill', en: 'MBA, University of North Carolina at Chapel Hill', note: 'USA', color: '#fff', text: '#111' },
+  { th: 'ฝ่ายการเงิน, Dell สำนักงานใหญ่', en: 'Finance, Dell headquarters, Round Rock (near Austin), Texas', note: 'USA', color: 'var(--red)', text: '#fff' },
+  { th: '2552 – กรรมการผู้จัดการ บริษัท นิธิฟู้ดส์ จำกัด', en: '2009 – Managing Director, Nithi Foods Co., Ltd. — our family business in Chiang Mai', note: 'Chiang Mai', color: 'var(--blue)', text: '#fff' },
+  { th: '2569 – ประธานสภาอุตสาหกรรมจังหวัดเชียงใหม่ (วาระ 2569–2571)', en: '2026 – Chairman, Federation of Thai Industries, Chiang Mai Chapter (term 2026–2028)', note: 'FTI', color: 'var(--yellow)', text: '#111' },
 ];
 ---
 <Base title="About" description="Smith Taweelerdniti — Managing Director of Nithi Foods and Chairman of the Federation of Thai Industries, Chiang Mai Chapter.">
-  <header class="band" style="background: var(--blue)">
+  <header class="band" style="background: var(--blue); color: #fff">
     <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 36px; align-items: center">
       <img src={SITE.photo} alt="Smith Taweelerdniti" width="220" height="220"
         style="width: 220px; height: 220px; object-fit: cover; object-position: 50% 30%; border-radius: 50%; border: 3px solid var(--ink); box-shadow: var(--shadow); background: var(--paper)" />
@@ -44,7 +44,7 @@ const timeline = [
     <div class="row-head"><h2>เส้นทาง · Journey</h2></div>
     <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px">
       {timeline.map((t) => (
-        <li class="card" style={`background:${t.color}; padding: 18px 22px; gap: 2px`}>
+        <li class="card" style={`background:${t.color}; color:${t.text}; padding: 18px 22px; gap: 2px`}>
           <span class="chips"><span class="chip">{t.note}</span></span>
           <span style="font-family: var(--head); font-weight: 700; font-size: 21px; line-height: 1.45">{t.th}</span>
           <span lang="en" style="font-size: 16px">{t.en}</span>

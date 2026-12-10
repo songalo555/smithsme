@@ -8,4 +8,4 @@ const key = Astro.params.section as keyof typeof SECTIONS;
 const s = SECTIONS[key];
 const posts = (await getPosts()).filter((p) => p.data.section === key);
 ---
-<ListPage title={`${s.name} · ${s.th}`} kicker="SECTION" lead={s.blurb} color={s.color} posts={posts} />
+<ListPage title={`${s.name} · ${s.th}`} kicker="SECTION" lead={s.blurb} color={s.color} text={s.text} posts={posts} />

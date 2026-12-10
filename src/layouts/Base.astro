@@ -48,15 +48,18 @@ const nav = [
       <a href="/" class="logo" aria-label="Smith's SME — home">
         <span class="logo-word">Smith's</span>
         <span class="logo-boxes" aria-hidden="true">
-          <span style="background: var(--yellow)">S</span><span style="background: var(--coral)">M</span><span style="background: var(--blue)">E</span>
+          <span style="background: var(--red); color: #fff">S</span><span style="background: var(--yellow)">M</span><span style="background: var(--blue); color: #fff">E</span>
         </span>
       </a>
       <nav class="nav" aria-label="Main">
         {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
-        <a href="#subscribe" class="btn btn-dark lift" style="box-shadow: 4px 4px 0 var(--yellow)">Subscribe</a>
+        <a href="#subscribe" class="btn btn-dark lift" style="box-shadow: 4px 4px 0 var(--red)">Subscribe</a>
       </nav>
     </div>
   </header>
+  <div class="mondrian" aria-hidden="true">
+    <span style="background: var(--red)"></span><span></span><span></span><span style="background: var(--yellow)"></span><span></span><span style="background: var(--blue)"></span>
+  </div>
   <main id="main">
     <slot />
   </main>

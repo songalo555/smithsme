@@ -11,7 +11,7 @@ const latest = posts.filter((p) => p !== featured).slice(0, 8);
 <Base>
   <section class="wrap" style="padding-top: 60px; padding-bottom: 44px; display: flex; flex-wrap: wrap; gap: 44px; align-items: center">
     <div style="flex: 999 1 540px; min-width: 0">
-      <p class="chips" style="margin: 0 0 14px"><span class="chip" style="background: var(--green); font-size: 14px; padding: 2px 14px">สวัสดีครับ ผมสมิต</span></p>
+      <p class="chips" style="margin: 0 0 14px"><span class="chip" style="background: var(--yellow); font-size: 14px; padding: 2px 14px">สวัสดีครับ ผมสมิต</span></p>
       <h1 style="font-size: clamp(38px, 6vw, 60px); font-weight: 800; line-height: 1.15; letter-spacing: -1.5px; margin-bottom: 18px">
         I write about running a <span style="background: var(--yellow); padding: 0 10px; border-radius: 10px; -webkit-box-decoration-break: clone; box-decoration-break: clone">real SME</span> — in Thai &amp; English.
       </h1>
@@ -19,9 +19,11 @@ const latest = posts.filter((p) => p !== featured).slice(0, 8);
     </div>
     <div style="flex: 1 1 240px; display: flex; justify-content: center">
       <div style="position: relative; width: min(280px, 70vw); aspect-ratio: 1">
-        <img src={SITE.photo} alt="Smith Taweelerdniti" width="280" height="280"
-          style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: var(--blue); object-position: 50% 30%; border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink)" />
-        <span style="position: absolute; right: -10px; bottom: 16px; transform: rotate(-8deg); background: var(--pink); border: 2px solid var(--ink); border-radius: 10px; padding: 4px 14px; font-family: var(--head); font-weight: 700; font-size: 15px">TH / EN</span>
+        <div style="position: absolute; inset: 0; border-radius: 50%; padding: 9px; background: var(--red)">
+          <img src={SITE.photo} alt="Smith Taweelerdniti" width="280" height="280"
+            style="width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 30%; border-radius: 50%; border: 6px solid #fff; background: #fff" />
+        </div>
+        <span style="position: absolute; right: -10px; bottom: 16px; transform: rotate(-8deg); background: var(--yellow); border: 2px solid var(--ink); border-radius: 10px; padding: 4px 14px; font-family: var(--head); font-weight: 700; font-size: 15px">TH / EN</span>
       </div>
     </div>
   </section>
@@ -29,7 +31,7 @@ const latest = posts.filter((p) => p !== featured).slice(0, 8);
   <section class="wrap" style="padding-bottom: 56px" aria-label="Sections">
     <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))">
       {Object.entries(SECTIONS).map(([key, s]) => (
-        <a href={`/${key}/`} class="card lift" style={`background:${s.color}`}>
+        <a href={`/${key}/`} class="card lift" style={`background:${s.color};color:${s.text}`}>
           <span style="font-family: var(--head); font-weight: 800; font-size: 34px; line-height: 1.1">{s.name}</span>
           <span style="font-family: var(--head); font-weight: 600; font-size: 18px">{s.th}</span>
           <span style="font-size: 15px">{s.blurb} →</span>

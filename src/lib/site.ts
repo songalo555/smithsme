@@ -13,9 +13,9 @@ export const SITE = {
 };
 
 export const SECTIONS = {
-  strategy: { name: 'Strategy', th: 'กลยุทธ์', color: '#FFD23F', blurb: 'Blue oceans, new markets and where to play next.' },
-  marketing: { name: 'Marketing', th: 'การตลาด', color: '#FF6B4A', blurb: 'Brands, packaging, food trends and customers.' },
-  execution: { name: 'Execution', th: 'การลงมือทำ', color: '#3AB0FF', blurb: 'People, teams, family business and getting it done.' },
+  strategy: { name: 'Strategy', th: 'กลยุทธ์', color: '#D40920', text: '#FFFFFF', blurb: 'Blue oceans, new markets and where to play next.' },
+  marketing: { name: 'Marketing', th: 'การตลาด', color: '#FAC901', text: '#111111', blurb: 'Brands, packaging, food trends and customers.' },
+  execution: { name: 'Execution', th: 'การลงมือทำ', color: '#1356A2', text: '#FFFFFF', blurb: 'People, teams, family business and getting it done.' },
 } as const;
 
 export const TYPES = {
