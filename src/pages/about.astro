@@ -1,15 +1,59 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../lib/site';
+
+const timeline = [
+  { th: 'สาธิตจุฬาฯ', en: 'Chulalongkorn University Demonstration School', note: 'ประถม – มัธยม · Primary & secondary school', color: 'var(--cream)' },
+  { th: 'วิศวกรรมอุตสาหการ, SIIT ธรรมศาสตร์', en: 'B.Eng. Industrial Engineering, SIIT, Thammasat University', note: 'Engineering', color: 'var(--yellow)' },
+  { th: 'ที่ปรึกษาด้าน IT, Accenture', en: 'IT Consultant, Accenture', note: 'Consulting', color: 'var(--lilac)' },
+  { th: 'MBA, UNC Chapel Hill', en: 'MBA, University of North Carolina at Chapel Hill', note: 'USA', color: 'var(--pink)' },
+  { th: 'ฝ่ายการเงิน, Dell สำนักงานใหญ่', en: 'Finance, Dell headquarters, Round Rock (near Austin), Texas', note: 'USA', color: 'var(--coral)' },
+  { th: '2552 – กรรมการผู้จัดการ บริษัท นิธิฟู้ดส์ จำกัด', en: '2009 – Managing Director, Nithi Foods Co., Ltd. — our family business in Chiang Mai', note: 'Chiang Mai', color: 'var(--green)' },
+  { th: '2569 – ประธานสภาอุตสาหกรรมจังหวัดเชียงใหม่ (วาระ 2569–2571)', en: '2026 – Chairman, Federation of Thai Industries, Chiang Mai Chapter (term 2026–2028)', note: 'FTI', color: 'var(--blue)' },
+];
 ---
-<Base title="About" description="About Smith Taweelerdniti and Smith's SME.">
-  <header class="band" style="background: var(--blue)"><div class="wrap"><h1>About · เกี่ยวกับผม</h1></div></header>
+<Base title="About" description="Smith Taweelerdniti — Managing Director of Nithi Foods and Chairman of the Federation of Thai Industries, Chiang Mai Chapter.">
+  <header class="band" style="background: var(--blue)">
+    <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 36px; align-items: center">
+      <img src={SITE.photo} alt="Smith Taweelerdniti" width="220" height="220"
+        style="width: 220px; height: 220px; object-fit: cover; object-position: 50% 30%; border-radius: 50%; border: 3px solid var(--ink); box-shadow: var(--shadow); background: var(--paper)" />
+      <div style="flex: 1 1 420px; min-width: 0">
+        <p class="chips" style="margin: 0"><span class="chip chip-dark" style="font-size: 14px">ABOUT · เกี่ยวกับผม</span></p>
+        <h1>สมิต ทวีเลิศนิธิ<br /><span lang="en">Smith Taweelerdniti</span></h1>
+        <p class="lead">กรรมการผู้จัดการ บริษัท นิธิฟู้ดส์ จำกัด · ประธานสภาอุตสาหกรรมจังหวัดเชียงใหม่<br />
+          <span lang="en">Managing Director, Nithi Foods · Chairman, FTI Chiang Mai</span></p>
+      </div>
+    </div>
+  </header>
+
   <div class="prose">
-    <img src={SITE.photo} alt="Smith Taweelerdniti" width="200" height="200" style="width: 200px; height: 200px; object-fit: cover; border-radius: 50%; margin: 0 0 24px; box-shadow: var(--shadow)" />
-    <p><strong>สวัสดีครับ ผมสมิต</strong> — Smith Taweelerdniti.</p>
-    <p>Smith's SME stands for <strong>Strategy · Marketing · Execution</strong>. บล็อกนี้บอกเล่าประสบการณ์การบริหาร SME จากนิธิฟู้ดส์ สำหรับผู้ประกอบการและผู้ที่สนใจ</p>
-    <p>[Write a few lines about yourself here: your work, Nithi Foods, Flavor Research Institute, your role at FTI, and why you write.]</p>
-    <p>I write in Thai and English about business, books, the economy, FTI and AI. Short notes most weeks, longer essays when there's more to say.</p>
-    <p><a href="#subscribe">Subscribe to the weekly letter</a> · <a href={SITE.facebook}>Facebook</a></p>
+    <h2>สวัสดีครับ</h2>
+    <p>ผมสมิต ทวีเลิศนิธิ เรียนประถมถึงมัธยมที่สาธิตจุฬาฯ จบวิศวกรรมอุตสาหการที่ SIIT ธรรมศาสตร์ ทำงานที่ปรึกษาด้าน IT กับ Accenture แล้วไปเรียนต่อ MBA ที่ UNC Chapel Hill จบแล้วทำงานฝ่ายการเงินที่ Dell สำนักงานใหญ่ เมือง Round Rock ใกล้ Austin, Texas</p>
+    <p>ปี 2552 ผมกลับมาเป็นกรรมการผู้จัดการ บริษัท นิธิฟู้ดส์ จำกัด ธุรกิจครอบครัวที่เชียงใหม่ และปี 2569 ได้รับเกียรติเป็นประธานสภาอุตสาหกรรมจังหวัดเชียงใหม่ วาระ 2569–2571</p>
+    <p>Smith's SME ย่อมาจาก <strong>Strategy · Marketing · Execution</strong> — บล็อกนี้บอกเล่าประสบการณ์การบริหาร SME จากการทำงานจริง สำหรับผู้ประกอบการและผู้ที่สนใจ</p>
+
+    <h2 lang="en">Hello</h2>
+    <div lang="en">
+      <p>I'm Smith Taweelerdniti. I went to Chulalongkorn University Demonstration School, studied Industrial Engineering at SIIT, Thammasat University, and worked as an IT consultant at Accenture. I then did my MBA at UNC Chapel Hill and worked in finance at Dell's headquarters in Round Rock, near Austin, Texas.</p>
+      <p>In 2009 I came home to become Managing Director of Nithi Foods, our family business in Chiang Mai. In 2026 I became Chairman of the Federation of Thai Industries, Chiang Mai Chapter, for the 2026–2028 term.</p>
+      <p>Smith's SME stands for <strong>Strategy · Marketing · Execution</strong>. I write here — in Thai and English — about running a real SME, and about books, the economy, FTI and AI.</p>
+    </div>
   </div>
+
+  <section class="wrap" style="padding-top: 8px; padding-bottom: 64px; max-width: 900px">
+    <div class="row-head"><h2>เส้นทาง · Journey</h2></div>
+    <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px">
+      {timeline.map((t) => (
+        <li class="card" style={`background:${t.color}; padding: 18px 22px; gap: 2px`}>
+          <span class="chips"><span class="chip">{t.note}</span></span>
+          <span style="font-family: var(--head); font-weight: 700; font-size: 21px; line-height: 1.45">{t.th}</span>
+          <span lang="en" style="font-size: 16px">{t.en}</span>
+        </li>
+      ))}
+    </ol>
+    <p style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px">
+      <a href="#subscribe" class="btn btn-dark lift">Subscribe to the weekly letter</a>
+      <a href={SITE.facebook} class="btn btn-shadow lift">Facebook</a>
+    </p>
+  </section>
 </Base>
