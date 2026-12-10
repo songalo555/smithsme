@@ -65,7 +65,6 @@ npm run build      # builds to dist/
 
 ## Things to fill in
 
-- `public/images/smith.jpg` — your photo (then change `photo` in `src/lib/site.ts`)
 - `src/pages/about.astro` and `src/pages/now.astro` — text in [brackets]
 - `facebook` link in `src/lib/site.ts`
 - Section and topic of each imported post were set as a first pass — change them in each file's front matter.

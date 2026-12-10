@@ -9,7 +9,7 @@ export const SITE = {
     'บอกเล่าประสบการณ์การบริหาร SME ด้านกลยุทธ์ การตลาด และการลงมือทำ — plus notes on books, the economy, FTI and AI.',
   author: 'Smith Taweelerdniti',
   facebook: 'https://www.facebook.com/',
-  photo: '/images/smith.svg', // replace with /images/smith.jpg once you add your photo
+  photo: '/images/smith.jpg',
 };
 
 export const SECTIONS = {
