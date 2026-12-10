@@ -36,10 +36,7 @@ const nav = [
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700;800&family=Sarabun:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <script is:inline>
-    // Remember the reader's language choice (All / Thai / English)
-    try { const s = localStorage.getItem('show'); if (s) document.documentElement.dataset.show = s; } catch (e) {}
-  </script>
+  <script is:inline src="/js/show-pref.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -75,17 +72,6 @@ const nav = [
       </nav>
     </div>
   </footer>
-  <script is:inline>
-    document.querySelectorAll('[data-filter]').forEach((b) => {
-      const cur = document.documentElement.dataset.show || 'all';
-      b.setAttribute('aria-pressed', String(b.dataset.filter === cur));
-      b.addEventListener('click', () => {
-        const v = b.dataset.filter;
-        if (v === 'all') delete document.documentElement.dataset.show; else document.documentElement.dataset.show = v;
-        try { localStorage.setItem('show', v === 'all' ? '' : v); } catch (e) {}
-        document.querySelectorAll('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.filter === v)));
-      });
-    });
-  </script>
+  <script is:inline src="/js/filter.js"></script>
 </body>
 </html>
