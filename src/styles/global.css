@@ -124,3 +124,4 @@ html[data-show='th'] [data-lang='en'], html[data-show='en'] [data-lang='th'] { d
   .row-head h2 { font-size: 30px; }
   .grid { grid-template-columns: 1fr; }
 }
+@media (max-width: 640px) { .post-nav > div { grid-template-columns: 1fr !important; } }

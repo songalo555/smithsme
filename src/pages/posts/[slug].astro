@@ -16,6 +16,9 @@ const band = d.type === 'note' ? 'var(--grey)' : d.type === 'book' ? 'var(--sky)
 const bandText = d.type === 'essay' && sec ? sec.text : '#111111';
 const title = displayTitle(post);
 const translation = d.translationKey ? posts.find((p) => p !== post && p.data.translationKey === d.translationKey) : undefined;
+const idx = posts.findIndex((p) => p.id === post.id);
+const newer = idx > 0 ? posts[idx - 1] : undefined;
+const older = idx >= 0 && idx < posts.length - 1 ? posts[idx + 1] : undefined;
 const related = posts
   .filter((p) => p !== post && p !== translation && (p.data.section === d.section || p.data.topics.some((t) => d.topics.includes(t))))
   .slice(0, 2);
@@ -62,6 +65,27 @@ const related = posts
       {d.legacyUrl && <p style="margin-top: 18px; font-size: 13px; color: #555">First published on the original Smith's SME blog, {formatDate(d.date)}.</p>}
     </div>
   </article>
+
+  {(newer || older) && (
+    <nav class="wrap post-nav" aria-label="Previous and next post" style="max-width: 920px; padding-top: 8px; padding-bottom: 8px">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+        {older ? (
+          <a href={postUrl(older)} class="lift" style="display: block; border: 3px solid var(--ink); border-radius: 18px; padding: 16px 20px; text-decoration: none; color: inherit; background: #fff">
+            <small style="display: block; font-weight: 700">← บทความก่อนหน้า · Older</small>
+            <span style="display: block; font-family: var(--head); font-weight: 700; line-height: 1.4; margin-top: 4px">{displayTitle(older)}</span>
+            <small style="color: #555">{formatDate(older.data.date)}</small>
+          </a>
+        ) : <span></span>}
+        {newer ? (
+          <a href={postUrl(newer)} class="lift" style="display: block; border: 3px solid var(--ink); border-radius: 18px; padding: 16px 20px; text-decoration: none; color: inherit; background: #fff; text-align: right">
+            <small style="display: block; font-weight: 700">บทความถัดไป · Newer →</small>
+            <span style="display: block; font-family: var(--head); font-weight: 700; line-height: 1.4; margin-top: 4px">{displayTitle(newer)}</span>
+            <small style="color: #555">{formatDate(newer.data.date)}</small>
+          </a>
+        ) : <span></span>}
+      </div>
+    </nav>
+  )}
 
   {(translation || related.length > 0) && (
     <section class="wrap" style="padding-top: 24px; padding-bottom: 64px">
