@@ -9,6 +9,7 @@ tags: ["Behavioral Interview", "การคัดเลือกพนักง
 description: "เจ้าของ SME ทุกคนต้องเคยรับพนักงาน แต่เจ้าของ SME หลายๆท่านรับพนักงานโดยใช้กึ๋นอย่างเดียว ดูหน้าตา หน่วยก้านแล้วก็ลองทำงานกันเลย หลายๆครั้งพนักงานทำไม่ได้อย่างที่คุย หรืออยู่ไม่นาน"
 cover: /images/posts/right-person-right-job/01.jpg
 legacyUrl: "https://www.smithsme.com/2016/05/find-right-man-for-right-job-sme.html"
+rating: 3
 ---
 
 ![](/images/posts/right-person-right-job/01.jpg)

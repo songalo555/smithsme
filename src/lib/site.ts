@@ -28,9 +28,32 @@ export const TOPICS = ['Business', 'Books', 'Economy', 'FTI', 'AI'];
 
 export const LANG_LABEL = { th: 'TH', en: 'EN', both: 'TH · EN' } as const;
 
+export const SERIES = {
+  nithi: { name: 'เส้นทางนิธิฟู้ดส์', en: 'The Nithi Foods journey', blurb: 'จากแผงผักปากคลองตลาดสู่ผู้ผลิตเครื่องปรุงรสส่งออก รางวัล สถาบันวิจัยรสชาติ และบทเรียนระหว่างทาง' },
+  sxsw: { name: 'SXSW และ Austin', en: 'SXSW & Austin', blurb: 'บันทึกจากงาน SXSW และเมืองพี่เมืองน้อง Austin–เชียงใหม่' },
+  money: { name: 'Happy Money และเรื่องเงิน', en: 'Happy Money & personal finance', blurb: 'เรื่องเงิน การลงทุน และหนังสือ "เงินเดือนออกแล้วไปไหน?"' },
+  trips: { name: 'ดูงานต่างประเทศ', en: 'Study trips', blurb: 'เดินดูงาน โรงงาน และตลาด จากจีน อินเดีย ญี่ปุ่น ยุโรป ไต้หวัน และมาเลเซีย' },
+  fti: { name: 'สภาอุตสาหกรรมเชียงใหม่', en: 'FTI Chiang Mai', blurb: 'บทบาท แผนยุทธศาสตร์ และข้อเสนอเพื่อเศรษฐกิจเชียงใหม่และภาคเหนือ' },
+  ai: { name: 'AI ในองค์กร', en: 'AI at work', blurb: 'ใช้ AI กับทีมจริงอย่างไร ให้ปลอดภัยและเกิดประโยชน์' },
+} as const;
+export type SeriesKey = keyof typeof SERIES;
+
+export const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(3 - n);
+
+const byDate = (a: Post, b: Post) => b.data.date.valueOf() - a.data.date.valueOf();
+
+/** Everything that is published, family posts included (used for page generation). */
+export async function getAllPosts(): Promise<Post[]> {
+  return (await getCollection('posts', ({ data }) => !data.draft)).sort(byDate);
+}
+
+/** Public lists: family posts are kept out and live under /family/. */
 export async function getPosts(): Promise<Post[]> {
-  const posts = await getCollection('posts', ({ data }) => !data.draft);
-  return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return (await getAllPosts()).filter((p) => !p.data.family);
+}
+
+export async function getFamilyPosts(): Promise<Post[]> {
+  return (await getAllPosts()).filter((p) => p.data.family);
 }
 
 export const postUrl = (p: Post) => `/posts/${p.id}/`;

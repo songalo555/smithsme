@@ -10,6 +10,7 @@ description: "22 July 2019 10:00-10:30 AM Beyond All Limits - Mid-Tier Companies
 cover: /images/posts/passing-the-baton/01.jpg
 translationKey: passing-the-baton
 legacyUrl: "https://www.smithsme.com/2019/07/passing-baton.html"
+rating: 3
 ---
 
 22 July 2019 10:00-10:30 AM

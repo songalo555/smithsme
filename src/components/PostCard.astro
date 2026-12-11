@@ -15,6 +15,7 @@ const noteText = d.type === 'note' ? (post.body || '').trim() : '';
     <div class="body">
       <div class="chips">
         {sec && <a href={`/${d.section}/`} class="chip" style={`background:${sec.color};color:${sec.text}`}>{sec.name}</a>}
+        {d.rating === 3 && <span class="chip" style="background: var(--yellow)">★ อ่านก่อน</span>}
         <span class="chip">{LANG_LABEL[d.lang]}</span>
         <time class="chip-plain" datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
       </div>
@@ -26,7 +27,8 @@ const noteText = d.type === 'note' ? (post.body || '').trim() : '';
   <article class="card card-note lift" data-lang={d.lang}>
     <div class="chips">
       <span class="chip chip-dark">NOTE</span>
-      <span class="chip">{LANG_LABEL[d.lang]}</span>
+      {d.rating === 3 && <span class="chip" style="background: var(--yellow)">★ อ่านก่อน</span>}
+        <span class="chip">{LANG_LABEL[d.lang]}</span>
       <time class="chip-plain" datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
     </div>
     {d.title && <h3>{d.title}</h3>}
@@ -37,7 +39,8 @@ const noteText = d.type === 'note' ? (post.body || '').trim() : '';
   <article class="card card-book lift" data-lang={d.lang}>
     <div class="chips">
       <span class="chip chip-dark">BOOK NOTE</span>
-      <span class="chip">{LANG_LABEL[d.lang]}</span>
+      {d.rating === 3 && <span class="chip" style="background: var(--yellow)">★ อ่านก่อน</span>}
+        <span class="chip">{LANG_LABEL[d.lang]}</span>
       <time class="chip-plain" datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
     </div>
     <h3><a href={url} class="stretch">{title}</a></h3>
@@ -48,7 +51,8 @@ const noteText = d.type === 'note' ? (post.body || '').trim() : '';
   <article class="card lift" data-lang={d.lang}>
     <div class="chips">
       {sec && <a href={`/${d.section}/`} class="chip" style={`background:${sec.color};color:${sec.text}`}>{sec.name}</a>}
-      <span class="chip">{LANG_LABEL[d.lang]}</span>
+      {d.rating === 3 && <span class="chip" style="background: var(--yellow)">★ อ่านก่อน</span>}
+        <span class="chip">{LANG_LABEL[d.lang]}</span>
       <time class="chip-plain" datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
     </div>
     <h3><a href={url} class="stretch">{title}</a></h3>

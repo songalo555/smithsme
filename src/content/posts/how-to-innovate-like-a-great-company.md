@@ -9,6 +9,7 @@ tags: []
 description: "วันที่ 24 มิถุนายน 2560 ผมได้รับเชิญให้เป็นวิทยากรบรรยายแก่โครงการ Lanna Digital SME ที่จัดโดยอุทยานวิทยาศาสตร์ภาคเหนือ บรรยายในหัวข้อเรื่อง How to Innovate Like a Great Company หร"
 cover: /images/posts/how-to-innovate-like-a-great-company/01.jpg
 legacyUrl: "https://www.smithsme.com/2017/06/how-to-innovate-like-great-company.html"
+rating: 2
 ---
 
 วันที่ 24 มิถุนายน 2560 ผมได้รับเชิญให้เป็นวิทยากรบรรยายแก่โครงการ Lanna Digital SME ที่จัดโดยอุทยานวิทยาศาสตร์ภาคเหนือ

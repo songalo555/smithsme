@@ -9,6 +9,7 @@ tags: ["East Kitchen", "Fusion Food", "Inside Out", "Outside In", "Packaging", "
 description: "วันนี้ผมขอแชร์แนวคิดแบบละเอียด เบื้องหลังการสร้างแบรนด์สินค้าที่มีแนวคิดนวัตกรรม อย่าง East Kitchen ที่ได้พูดถึงแนวคิดการออกแบบและวิธีการทำการตลาดที่น่าจะเป็นประโยชน์ต่อ SME หลายๆท"
 cover: /images/posts/outside-in-inside-out/01.jpg
 legacyUrl: "https://www.smithsme.com/2016/09/outside-looking-in-vs-inside-looking.html"
+rating: 3
 ---
 
 วันนี้ผมขอแชร์แนวคิดแบบละเอียด เบื้องหลังการสร้างแบรนด์สินค้าที่มีแนวคิดนวัตกรรม อย่าง East Kitchen ที่ได้พูดถึงแนวคิดการออกแบบและวิธีการทำการตลาดที่น่าจะเป็นประโยชน์ต่อ SME หลายๆท่าน หากวันหนึ่งจะสร้างผลงานผลิตภัณฑ์ใหม่ที่จะเปลี่ยนโลกนี้กันนะครับ

@@ -1,0 +1,7 @@
+---
+import ListPage from '../components/ListPage.astro';
+import { getFamilyPosts } from '../lib/site';
+const posts = await getFamilyPosts();
+---
+<ListPage title="Family" kicker="ครอบครัว" lead="เรื่องครอบครัวและเรื่องส่วนตัว เก็บไว้ที่นี่ ไม่ขึ้นหน้าแรก — Personal notes, kept off the home page." color="var(--cream)" posts={posts}
+  empty="Nothing here yet." />

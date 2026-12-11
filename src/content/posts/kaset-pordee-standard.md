@@ -9,6 +9,7 @@ tags: []
 description: "| | | --- | | | | ประชุมกลุ่มนักธุรกิจรุ่นใหม่ เชียงใหม่ ทำการบ้าน ส่ง ดร.สุวิทย์ เมษินทรีย์ | วันที่ 1 เม.ย. 2559 กลุ่มนักธุรกิจรุ่นใหม่ เชียงใหม่ เรารวมตัวกันทุกวันศุกร์ เพื่อทำก"
 cover: /images/posts/kaset-pordee-standard/01.jpg
 legacyUrl: "https://www.smithsme.com/2016/04/strategy.html"
+rating: 3
 ---
 
 |  |

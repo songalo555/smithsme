@@ -1,0 +1,7 @@
+---
+import ListPage from '../components/ListPage.astro';
+import { getPosts } from '../lib/site';
+const posts = (await getPosts()).filter((p) => p.data.rating === 3);
+---
+<ListPage title="★ อ่านก่อน" kicker="Start here" lead="เรื่องที่ผมอยากให้อ่านก่อน คัดจากทั้งเว็บ — If you only read a few, read these." color="var(--yellow)" posts={posts}
+  empty="Coming soon." />

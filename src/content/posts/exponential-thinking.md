@@ -9,6 +9,7 @@ tags: []
 description: "ผมได้มีโอกาสมาสัมมนาSingularity U Summit หัวข้อExponential Manufacturing 15-16 พ.ค. ที่โรงแรมอินเตอร์คอนติเนนตัลจัดร่วมโดยสภาอุตสาหกรรมแห่งประเทศไทย ตอนแรกเห็นกำหนดการนึกว่าจะมาโชว"
 cover: /images/posts/exponential-thinking/01.jpg
 legacyUrl: "https://www.smithsme.com/2019/05/exponential-thinking.html"
+rating: 2
 ---
 
 ผมได้มีโอกาสมาสัมมนาSingularity U Summit หัวข้อExponential Manufacturing 15-16 พ.ค. ที่โรงแรมอินเตอร์คอนติเนนตัลจัดร่วมโดยสภาอุตสาหกรรมแห่งประเทศไทย

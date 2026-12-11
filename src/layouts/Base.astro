@@ -10,6 +10,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = image ? new URL(image, Astro.site).href : undefined;
 const path = Astro.url.pathname;
 const nav = [
+  { href: '/best/', label: '★ อ่านก่อน' },
   { href: '/essays/', label: 'Essays' },
   { href: '/notes/', label: 'Notes' },
   { href: '/books/', label: 'Book Notes' },
@@ -68,6 +69,8 @@ const nav = [
       <nav aria-label="Footer">
         <a href="/rss.xml">RSS</a>
         <a href="/archive/">Archive 2014–now</a>
+        <a href="/series/">Series</a>
+        <a href="/family/">Family</a>
         <a href="/tags/">Tags</a>
         <a href={SITE.facebook} rel="me">Facebook</a>
         <a href="#" data-cookie-settings>Cookie settings</a>
