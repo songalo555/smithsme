@@ -11,6 +11,7 @@ cover: /images/posts/miserable-job/01.jpg
 book: "The Three Signs of a Miserable Job"
 bookAuthor: "Patrick Lencioni"
 legacyUrl: "https://www.smithsme.com/2020/04/miserablejobs.html"
+rating: 3
 ---
 
 บทความนี้ผมเขียนให้แด่คนที่เป็นหัวหน้าครับ ผมได้รับแรงบันดาลใจจาก หนังสือชื่อ The 3 Signs of a Miserable Job ซึ่งเขียนโดยคุณ Patrick Lencioni นักเขียนและที่ปรึกษาด้าน HR ชาวสหรัฐอเมริกา ผู้เขียนหนังสือชื่อดัง คือ The Five Dysfunctions of a Team

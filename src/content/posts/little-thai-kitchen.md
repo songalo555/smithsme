@@ -9,6 +9,7 @@ tags: ["Fast Food", "Fried Rice To Go", "Shanghai", "Xiao Tai Chu", "ข้า�
 description: "พูดถึงเรื่องกลยุทธ์การตลาด เมื่อ 2 ปีก่อน ผมได้เคยเปิดร้านข้าวผัดทูโก ที่เซ็นทรัลแอร์พอร์ตพลาซ่า เชียงใหม่ และก็ปิดตัวไป เนื่องจากขาดประสบการณ์ในการบริหารร้าน เฟสบุ๊คเพจของร้าน www"
 cover: /images/posts/little-thai-kitchen/01.jpg
 legacyUrl: "https://www.smithsme.com/2017/02/little-thai-kitchen.html"
+rating: 2
 ---
 
 ## พูดถึงเรื่องกลยุทธ์การตลาด

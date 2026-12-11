@@ -1,0 +1,13 @@
+---
+import ListPage from '../../components/ListPage.astro';
+import { getPosts, SERIES } from '../../lib/site';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return Object.keys(SERIES)
+    .filter((key) => posts.some((p) => p.data.series === key))
+    .map((key) => ({ params: { key }, props: { key, posts: posts.filter((p) => p.data.series === key).sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf()) } }));
+}
+const { key, posts } = Astro.props;
+const s = SERIES[key as keyof typeof SERIES];
+---
+<ListPage title={s.name} kicker="Series · ชุดเรื่อง" lead={`${s.blurb} (เรียงจากเก่าไปใหม่)`} color="var(--lilac)" posts={posts} />

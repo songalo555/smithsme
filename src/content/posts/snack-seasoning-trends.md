@@ -9,6 +9,7 @@ tags: ["Flavor Research Institute", "flavors", "food trends", "healthy snack", "
 description: "จุดเริ่มต้น ตั้งแต่เราเริ่มก่อตั้งสถาบันวิจัยรสชาติอาหาร บริษัท นิธิฟู้ดส์ จำกัด ในปี 2560 หนึ่งในกลุ่มลูกค้าที่มาใช้บริการอย่างต่อเนื่องคือ กลุ่มแบรนด์ขนมขบเคี้ยวในประเทศไทย และใน"
 cover: /images/posts/snack-seasoning-trends/01.jpg
 legacyUrl: "https://www.smithsme.com/2018/09/snackseasoning.html"
+rating: 2
 ---
 
 **#จุดเริ่มต้น**

@@ -9,6 +9,7 @@ tags: []
 description: "ข่าวใหญ่ ข่าวดัง Amazon.com จะเทคโอเวอร์กิจการ Whole Foods Market มูลค่า 1.37 หมื่นล้านเหรียญสหรัฐ 4 แสน 6 หมื่นล้านบาท สำหรับ 431 สาขา เฉลี่ยสาขาละ 31.7 ล้านเหรียญสหรัฐ หรือสาขาละ"
 cover: /images/posts/amazon-supermarket/01.png
 legacyUrl: "https://www.smithsme.com/2017/06/amazon.html"
+rating: 2
 ---
 
 ![](/images/posts/amazon-supermarket/01.png)

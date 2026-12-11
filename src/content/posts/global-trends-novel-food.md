@@ -9,6 +9,7 @@ tags: ["AEBIC", "Asian European Business Innovation Congress", "Contract Researc
 description: "Global Trends for Novel Food In the Eye of New Product Developer Full length script Presented at The 5th Asian European Business Innovation Congress 14 November 2017 at The Athenee"
 cover: /images/posts/global-trends-novel-food/01.jpg
 legacyUrl: "https://www.smithsme.com/2017/12/globalfoodtrend.html"
+rating: 2
 ---
 
 **Global Trends for Novel Food**

@@ -17,6 +17,9 @@ const posts = defineCollection({
     book: z.string().optional(),
     bookAuthor: z.string().optional(),
     legacyUrl: z.string().optional(),
+    rating: z.number().int().min(1).max(3).default(2), // 3 = read first, 2 = regular, 1 = archive
+    series: z.string().optional(),           // key from SERIES in src/lib/site.ts
+    family: z.boolean().default(false),      // kept off the home page and general lists; lives under /family/
     draft: z.boolean().default(false),
   }),
 });

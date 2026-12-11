@@ -9,6 +9,7 @@ tags: []
 description: "ผมได้มีโอกาสเป็นตัวแทนของประเทศไทย ในการนำเสนอระดับนานาชาติในงาน Asian European Business Innovation Congress ครั้งที่ 5"
 cover: /images/posts/five-global-food-trends/01.jpg
 legacyUrl: "https://www.smithsme.com/2017/12/5foodtrends.html"
+rating: 2
 ---
 
 ผมได้มีโอกาสเป็นตัวแทนของประเทศไทย ในการนำเสนอระดับนานาชาติในงาน [Asian European Business Innovation Congress ครั้งที่ 5](http://business-innovation-congress.com/en/about-us/news/180-post-release-of-the-5th-asian-european-business-innovation-congress-2017-in-bangkok) ที่จัดขึ้นผ่านความร่วมมือของ Center for Strategic Intercultural Communication GmbH, Fraunhofer Institute ของประเทศเยอรมันนี Food Innopolis ของ สวทน. และ Thailand Management Association เมื่อวันอังคารที่ 14 พ.ย. 2560 ที่ โรงแรม The Athenee ถนนวิทยุครับ

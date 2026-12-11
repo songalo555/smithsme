@@ -2,11 +2,12 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
-import { getPosts, SECTIONS, TYPES, LANG_LABEL, postUrl, formatDate, readingMinutes, displayTitle, slugify, SITE } from '../../lib/site';
+import { getAllPosts, getPosts, SERIES, SECTIONS, TYPES, LANG_LABEL, postUrl, formatDate, readingMinutes, displayTitle, slugify, SITE } from '../../lib/site';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+  const all = await getAllPosts();
+  return all.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
 }
 const { post, posts } = Astro.props;
 const d = post.data;
@@ -19,6 +20,8 @@ const translation = d.translationKey ? posts.find((p) => p !== post && p.data.tr
 const idx = posts.findIndex((p) => p.id === post.id);
 const newer = idx > 0 ? posts[idx - 1] : undefined;
 const older = idx >= 0 && idx < posts.length - 1 ? posts[idx + 1] : undefined;
+const series = d.series ? SERIES[d.series as keyof typeof SERIES] : undefined;
+const seriesCount = d.series ? posts.filter((q) => q.data.series === d.series).length : 0;
 const related = posts
   .filter((p) => p !== post && p !== translation && (p.data.section === d.section || p.data.topics.some((t) => d.topics.includes(t))))
   .slice(0, 2);
@@ -47,6 +50,13 @@ const related = posts
 
     <div class="prose">
       <Content />
+
+      {series && (
+        <p style="border: 3px solid var(--ink); border-radius: 14px; padding: 12px 18px; background: var(--cream); margin-top: 36px">
+          <small style="display: block; font-weight: 700">ส่วนหนึ่งของชุดเรื่อง · Part of a series</small>
+          <a href={`/series/${d.series}/`} style="font-family: var(--head); font-weight: 700">{series.name} — ดูทั้ง {seriesCount} เรื่อง →</a>
+        </p>
+      )}
 
       {(d.topics.length > 0 || d.tags.length > 0) && (
         <div class="chips" style="font-size: 14px; margin-top: 40px">

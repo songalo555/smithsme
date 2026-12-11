@@ -9,6 +9,7 @@ tags: []
 description: "ศุกร์ที่ 21 มิ.ย. 2562 9:30 น. ผมไปนั่งรอธุระอยู่ทึ่ ธนาคารกสิกรไทย สาขาสันป่าตอง เหลือบไปเห็นจอทีวีที่สาขา แล้วสะดุดตากับข่าวการประกวด รางวัล SME Thailand Inno Awards 2019 10:00 น"
 cover: /images/posts/sme-thailand-inno-awards-2019/01.jpg
 legacyUrl: "https://www.smithsme.com/2019/07/sme-thailand-inno-awards-2019.html"
+rating: 2
 ---
 
 ศุกร์ที่ 21 มิ.ย. 2562

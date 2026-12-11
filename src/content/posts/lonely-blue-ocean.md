@@ -9,6 +9,7 @@ tags: ["Blue Ocean Strategy", "Nithi Foods", "Urban Farm"]
 description: "หลายๆคนเคยได้ยินเรื่องน่านน้ำสีคราม Blue Ocean Strategy ของ W. Chan Kim และ Renée Mauborgne กูรูด้านกลยุทธชื่อดังด้านนวัตกรรม เนื้อหาโดยสังเขบก็คือเราจะไม่เข้าไปแข่งขันโดยตรงกับคู่"
 cover: /images/posts/lonely-blue-ocean/01.jpg
 legacyUrl: "https://www.smithsme.com/2014/03/strategy_9.html"
+rating: 3
 ---
 
 ![](/images/posts/lonely-blue-ocean/01.jpg)

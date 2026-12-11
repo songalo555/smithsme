@@ -10,6 +10,7 @@ description: "วันจันทร์ที่ 22 ก.ค. 2562 ผมได
 cover: /images/posts/passing-the-baton-th/01.jpg
 translationKey: passing-the-baton
 legacyUrl: "https://www.smithsme.com/2019/07/familybusiness.html"
+rating: 3
 ---
 
 วันจันทร์ที่ 22 ก.ค. 2562 ผมได้รับเกียรติอย่างสูงจาก สมาคมธุรกิจขนาดกลางของประเทศมาเลเซีย [**Malaysia Consortium of Mid-Tier Company (MCMTC)**](http://www.mcmtc.my/)ให้มาบรรยายในงานสัมมนาประจำปี ให้สมาชิกที่เป็น CEO จากหลากหลายธุรกิจของมาเลเซียได้ฟัง

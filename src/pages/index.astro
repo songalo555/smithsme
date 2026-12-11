@@ -6,7 +6,8 @@ import { getPosts, SECTIONS, SITE, TOPICS, slugify } from '../lib/site';
 
 const posts = await getPosts();
 const featured = posts.find((p) => p.data.type === 'essay' && p.data.cover);
-const latest = posts.filter((p) => p !== featured).slice(0, 8);
+const best = posts.filter((p) => p.data.rating === 3).slice(0, 6);
+const latest = posts.filter((p) => p !== featured).slice(0, 6);
 ---
 <Base>
   <section class="wrap" style="padding-top: 60px; padding-bottom: 44px; display: flex; flex-wrap: wrap; gap: 44px; align-items: center">
@@ -40,6 +41,16 @@ const latest = posts.filter((p) => p !== featured).slice(0, 8);
     </div>
   </section>
 
+  {best.length > 0 && (
+    <section class="wrap" style="padding-bottom: 40px">
+      <div class="row-head">
+        <h2>★ อ่านก่อน · Start here</h2>
+        <a href="/best/" style="font-family: var(--head); font-weight: 600">ดูทั้งหมด →</a>
+      </div>
+      <div class="grid">{best.map((p) => <PostCard post={p} />)}</div>
+    </section>
+  )}
+
   <section class="wrap" style="padding-bottom: 40px">
     <div class="row-head">
       <h2>Latest</h2>
@@ -53,6 +64,7 @@ const latest = posts.filter((p) => p !== featured).slice(0, 8);
         <div class="chips" style="font-size: 14px">
           {TOPICS.map((t) => <a class="chip" href={`/topics/${slugify(t)}/`}>#{t}</a>)}
         </div>
+        <a href="/series/" style="font-family: var(--head); font-weight: 600">ชุดเรื่อง · Series →</a>
         <a href="/now/" style="margin-top: auto; font-family: var(--head); font-weight: 600">What I'm doing now →</a>
       </aside>
     </div>

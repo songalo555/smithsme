@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, SERIES } from '../../lib/site';
+const posts = await getPosts();
+const items = Object.entries(SERIES).map(([key, s]) => ({ key, s, n: posts.filter((p) => p.data.series === key).length })).filter((x) => x.n > 0);
+---
+<Base title="Series" description="Posts grouped into reading series.">
+  <header class="band" style="background: var(--lilac)"><div class="wrap"><h1>Series · ชุดเรื่อง</h1><p class="lead">โพสต์สั้นๆ ที่รวมเป็นชุด อ่านต่อกันได้เหมือนเรื่องเดียว</p></div></header>
+  <section class="wrap" style="padding-top: 40px; padding-bottom: 64px">
+    <div class="grid">
+      {items.map(({ key, s, n }) => (
+        <a href={`/series/${key}/`} class="card lift" style="text-decoration: none; color: inherit">
+          <span style="font-family: var(--head); font-weight: 800; font-size: 26px; line-height: 1.25">{s.name}</span>
+          <span style="font-size: 14px; color: #555">{s.en} · {n} เรื่อง</span>
+          <span>{s.blurb}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

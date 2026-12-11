@@ -9,6 +9,7 @@ tags: ["Elon Musk", "Falcon Rocket", "Hyperloop", "Inspiration", "SpaceX", "Tesl
 description: "Elon Musk อีลอน มัสค์ อายุ 45 ปี เขาเกิดที่ประเทศแอฟริกาใต้ ถ้าใครยังไม่เคยรู้จัก หรือเคยรู้จักแค่ว่าเขาเป็น CEO ของ Tesla Motor ผมอยากให้คนไทยลองศึกษาประวัติชายคนนี้ดูครับ Photo C"
 cover: /images/posts/elon-musk-spacex/01.jpg
 legacyUrl: "https://www.smithsme.com/2016/12/elon-musk-spacex-nothing-is-impossible.html"
+rating: 2
 ---
 
 Elon Musk (อีลอน มัสค์) (อายุ 45 ปี) เขาเกิดที่ประเทศแอฟริกาใต้ ถ้าใครยังไม่เคยรู้จัก หรือเคยรู้จักแค่ว่าเขาเป็น CEO ของ Tesla Motor ผมอยากให้คนไทยลองศึกษาประวัติชายคนนี้ดูครับ
