@@ -9,7 +9,7 @@ tags: ["Chiang Mai", "FTI", "Northern Thailand Food Valley", "NTFV"]
 description: "โดย สมิต ทวีเลิศนิธิ 9 ม.ค. 2562 “สมิต ช่วยคิดหน่อยสิครับว่า เราจะพัฒนา Northern Thailand Food Valley ในสมัยของเรา ด้วยแนวคิดคนรุ่นใหม่ยังไงได้บ้างครับ?” คำถามนี้ถามโดย ดร.องอาจ กิ"
 cover: /images/posts/northern-thailand-food-valley-2019/01.jpg
 legacyUrl: "https://www.smithsme.com/2019/01/northern-thailand-food-valley-2019.html"
-rating: 2
+rating: 3
 ---
 
 โดย สมิต ทวีเลิศนิธิ 9 ม.ค. 2562

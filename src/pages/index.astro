@@ -6,7 +6,10 @@ import { getPosts, SECTIONS, SITE, TOPICS, slugify } from '../lib/site';
 
 const posts = await getPosts();
 const featured = posts.find((p) => p.data.type === 'essay' && p.data.cover);
-const best = posts.filter((p) => p.data.rating === 3).slice(0, 6);
+const top = posts.filter((p) => p.data.rating === 3);
+// mix the newest picks from the Facebook posts with picks from the original blog
+const best = [...top.filter((p) => p.id.startsWith('fb-')).slice(0, 3), ...top.filter((p) => !p.id.startsWith('fb-')).slice(0, 3)]
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const latest = posts.filter((p) => p !== featured).slice(0, 6);
 ---
 <Base>

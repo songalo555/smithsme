@@ -9,7 +9,7 @@ tags: ["Let's Plant Meat"]
 description: "TEDx Chiang Mai - Uncharted 15 August 2020 Photo Credit: TEDx Chiang Mai Please raise your hand if your home has air purifier. More than 2? More than 5? Our home has 10 units. ใครม"
 cover: /images/posts/lets-plant-meat-start-with-why/01.jpg
 legacyUrl: "https://www.smithsme.com/2020/08/lpmtedx.html"
-rating: 2
+rating: 3
 ---
 
 TEDx Chiang Mai - Uncharted
