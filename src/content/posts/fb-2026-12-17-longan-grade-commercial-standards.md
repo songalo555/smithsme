@@ -7,11 +7,14 @@ lang: th
 topics: ["Economy"]
 tags: ["เกษตร", "ลำไย", "Northern Thailand Food Valley", "Food Valley"]
 description: "\"AA 20 บาท / A 10 บาท / B 5 บาท / C 1 บาท\" นี่คือราคาลำไยรูดร่วงที่เชียงใหม่ กลางเดือนกรกฎาคม 2568 ปลายปี 2569…"
+cover: /images/posts/fb-2026-12-17-longan-grade-commercial-standards/01.jpg
 rating: 2
 ---
 
 "AA 20 บาท / A 10 บาท / B 5 บาท / C 1 บาท"  
 นี่คือราคาลำไยรูดร่วงที่เชียงใหม่ กลางเดือนกรกฎาคม 2568
+
+![](/images/posts/fb-2026-12-17-longan-grade-commercial-standards/01.jpg)
 
 ปลายปี 2569 ลำไยนอกฤดูเกรด AA เคยลงไปถึง 11 บาท
 

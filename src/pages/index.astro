@@ -44,6 +44,21 @@ const latest = posts.filter((p) => p !== featured).slice(0, 6);
     </div>
   </section>
 
+  <section class="wrap" style="padding-bottom: 56px" aria-label="หนังสือใหม่ · New book">
+    <div class="card" style="background: var(--yellow); flex-direction: row; flex-wrap: wrap; align-items: center; gap: 32px; padding: 32px">
+      <img src="/images/book-cover.jpg" alt="ปกหนังสือ เงินเดือนออกแล้วไปไหน?" width="690" height="1000"
+        style="width: min(180px, 42vw); height: auto; flex: 0 0 auto; border: 3px solid var(--ink); border-radius: 8px; box-shadow: 6px 6px 0 var(--ink); margin: 0 auto" />
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+        <span style="font-family: var(--head); font-weight: 800; font-size: 14px; letter-spacing: 1px">หนังสือเล่มใหม่ · NEW BOOK</span>
+        <span style="font-family: var(--head); font-weight: 800; font-size: clamp(30px, 5vw, 44px); line-height: 1.15">เงินเดือนออกแล้วไปไหน?</span>
+        <span style="font-size: 18px">ผมเขียนหนังสือเล่มใหม่แล้วครับ นิยายการเงินสำหรับคนทำงาน ที่อยากให้เงินทำงานหนักเท่ากับเรา วางจำหน่าย ม.ค. 2570</span>
+        <p style="margin: 4px 0 0">
+          <a href="https://www.xn--12cl3btbbn3fsa5bqba6g1b9idz3db5h.com/" class="btn btn-shadow lift" style="min-height: 48px; padding: 0 24px; font-size: 17px" rel="noopener">ดูรายละเอียดหนังสือ →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
   {best.length > 0 && (
     <section class="wrap" style="padding-bottom: 40px">
       <div class="row-head">

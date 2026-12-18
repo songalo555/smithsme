@@ -7,11 +7,14 @@ lang: th
 topics: ["Economy"]
 tags: ["อาหารไทย", "Soft Power", "Northern Thailand Food Valley", "Food Valley"]
 description: "รู้ไหมครับว่า \"กีวี\" ไม่ใช่ผลไม้ของนิวซีแลนด์ มันมาจากจีน และเคยชื่อ Chinese gooseberry นิวซีแลนด์นำเมล็ดมาปลู…"
+cover: /images/posts/fb-2026-12-17-kiwi-kimchi-thai-fermented-food/01.jpg
 rating: 2
 ---
 
 รู้ไหมครับว่า "กีวี" ไม่ใช่ผลไม้ของนิวซีแลนด์  
 มันมาจากจีน และเคยชื่อ Chinese gooseberry
+
+![](/images/posts/fb-2026-12-17-kiwi-kimchi-thai-fermented-food/01.jpg)
 
 นิวซีแลนด์นำเมล็ดมาปลูกช่วงต้นทศวรรษ 1900 พอจะส่งออกไปอเมริกาในยุคสงครามเย็น ชื่อนี้ขายยาก
 
