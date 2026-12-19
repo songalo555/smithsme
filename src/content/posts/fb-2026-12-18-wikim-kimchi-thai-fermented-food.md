@@ -8,7 +8,7 @@ topics: ["Economy"]
 tags: ["อาหารไทย", "Soft Power", "อาหารหมัก", "World Institute of Kimchi", "Northern Thailand Food Valley", "Food Valley"]
 description: "หลายปีก่อน ผมไปเดินงาน Anuga ที่โคโลญ แล้วเจอบูธเกาหลีที่ไม่ได้มาขายกิมจิ แต่มาเล่าเรื่องกิมจิ เบื้องหลังคือ World Institute of Kimchi…"
 cover: /images/posts/fb-2026-12-18-wikim-kimchi-thai-fermented-food/01.jpg
-rating: 2
+rating: 3
 ---
 
 หลายปีก่อน ผมไปเดินงาน Anuga ที่โคโลญ เยอรมนี หนึ่งในงานแสดงสินค้าอาหารที่ใหญ่ที่สุดในโลก แล้วเจอบูธใหญ่ของเกาหลีที่ทำให้ผมยืนดูอยู่นาน
